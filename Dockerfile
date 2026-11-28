@@ -1,6 +1,5 @@
-FROM php:8.4-apache
-RUN docker-php-ext-install pdo_mysql mysqli
-COPY . /var/www/html/
-WORKDIR /var/www/html
-RUN chmod +x /var/www/html/start.sh
-CMD ["/var/www/html/start.sh"]
+FROM php:8.4-cli
+RUN docker-php-ext-install mysqli pdo_mysql
+WORKDIR /app
+COPY . /app
+CMD ["php", "-S", "0.0.0.0:8080", "-t", "/app"]
