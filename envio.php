@@ -17,15 +17,15 @@ if ($nombres === "" || $direction === "" || $correo === "" || $comentarios === "
     exit;
 }
 
-$stmt = mysqli_prepare($con, "INSERT INTO datos (nombres, direction, correo, comentarios) VALUES (?, ?, ?, ?)");
-mysqli_stmt_bind_param($stmt, "ssss", $nombres, $direction, $correo, $comentarios);
-$ejecutar = mysqli_stmt_execute($stmt);
-
-if (!$ejecutar) {
-    echo json_encode(["ok" => false, "mensaje" => "Problemas al Enviar"]);
-} else {
+try {
+    $stmt = $pdo->prepare("INSERT INTO datos (nombres, direction, correo, comentarios) VALUES (:nombres, :direction, :correo, :comentarios)");
+    $stmt->execute([
+        ":nombres" => $nombres,
+        ":direction" => $direction,
+        ":correo" => $correo,
+        ":comentarios" => $comentarios,
+    ]);
     echo json_encode(["ok" => true, "mensaje" => "Datos enviados correctamente"]);
+} catch (PDOException $e) {
+    echo json_encode(["ok" => false, "mensaje" => "Problemas al Enviar"]);
 }
-
-mysqli_stmt_close($stmt);
-mysqli_close($con);
