@@ -12,5 +12,5 @@ try {
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);
 } catch (PDOException $e) {
-    die("Problemas al conectar");
+    die("Error de conexion: " . $e->getMessage());
 }
