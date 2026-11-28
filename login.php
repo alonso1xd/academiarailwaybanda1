@@ -10,13 +10,15 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 $usuario = isset($_POST["usuario"]) ? trim($_POST["usuario"]) : "";
 $password = isset($_POST["password"]) ? trim($_POST["password"]) : "";
 
-$stmt = mysqli_prepare($con, "SELECT usuario, password FROM academia WHERE usuario = ? AND password = ? LIMIT 1");
-mysqli_stmt_bind_param($stmt, "ss", $usuario, $password);
-mysqli_stmt_execute($stmt);
-$resultado = mysqli_stmt_get_result($stmt);
+$stmt = $pdo->prepare("SELECT usuario, password FROM academia WHERE usuario = :usuario AND password = :password LIMIT 1");
+$stmt->execute([
+    ":usuario" => $usuario,
+    ":password" => $password,
+]);
+$fila = $stmt->fetch();
 
-if (mysqli_num_rows($resultado) === 1) {
-    $_SESSION["usuario"] = $usuario;
+if ($fila) {
+    $_SESSION["usuario"] = $fila["usuario"];
     header("Location: pagina.html");
     exit;
 } else {
