@@ -1,5 +1,0 @@
-[phases.setup]
-nixPkgs = ["php84", "php84Packages.pdo_mysql", "php84Packages.mysqli"]
-
-[start]
-cmd = "php -S 0.0.0.0:$PORT -t ."
